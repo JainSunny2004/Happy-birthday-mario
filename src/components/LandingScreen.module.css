@@ -1,0 +1,136 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(245, 239, 224, 0.05) 0%, rgba(245, 239, 224, 0.28) 50%, rgba(245, 239, 224, 0.58) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.cloverBadge {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  margin-bottom: var(--space-3);
+  filter: drop-shadow(0 2px 8px rgba(44,26,14,0.2));
+}
+
+.subtitle {
+  font-family: var(--font-handwriting);
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.1;
+  margin-bottom: var(--space-3);
+}
+
+.name {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.tagline {
+  font-family: var(--font-handwriting);
+  font-size: var(--text-xl);
+  color: var(--color-teal);
+  letter-spacing: 0.04em;
+  margin-bottom: 0;
+}
+
+.ctaButton {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  transition:
+    background var(--transition-interactive),
+    box-shadow var(--transition-interactive),
+    transform var(--transition-interactive);
+}
+
+.ctaButton:hover {
+  background: var(--color-teal);
+  box-shadow: var(--shadow-lg);
+}
+
+.ctaButton:active {
+  transform: scale(0.97);
+}
+
+.ctaIcon { font-size: 1.1em; }
+
+.compassDecor {
+  position: absolute;
+  bottom: var(--space-10);
+  right: var(--space-10);
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: var(--color-gold);
+  pointer-events: none;
+  z-index: 1;
+  line-height: 1;
+  animation: compassSpin 20s linear infinite;
+}
+
+@keyframes compassSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .compassDecor { display: none; }
+  .title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .ctaButton {
+    bottom: var(--space-4);
+    right: var(--space-4);
+  }
+}

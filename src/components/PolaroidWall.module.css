@@ -1,0 +1,105 @@
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stringRow {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 320px;
+}
+
+.string {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  pointer-events: none;
+}
+
+.polaroidWrap {
+  position: absolute;
+  top: 16px;
+  transform-origin: top center;
+  animation: sway var(--sway-duration, 3.5s) ease-in-out infinite alternate var(--sway-delay, 0s);
+  filter: drop-shadow(4px 10px 18px rgba(44, 26, 14, 0.45));
+}
+
+@keyframes sway {
+  0%   { transform: rotate(calc(var(--rotation, 0deg) - 2.5deg)); }
+  100% { transform: rotate(calc(var(--rotation, 0deg) + 2.5deg)); }
+}
+
+.clip {
+  width: 16px;
+  height: 26px;
+  background: linear-gradient(135deg, #d4b040, #8b6914);
+  border-radius: 4px 4px 0 0;
+  margin: 0 auto -3px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 2;
+}
+
+.polaroid {
+  background: #fffdf0;
+  padding: 10px 10px 38px;
+  box-shadow:
+    0 6px 16px rgba(44, 26, 14, 0.4),
+    0 2px 4px rgba(44, 26, 14, 0.25),
+    inset 0 0 0 1px rgba(200, 180, 100, 0.3);
+  width: 190px;
+}
+
+.photoFrame {
+  width: 170px;
+  height: 170px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d4c898, #c0aa70);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoFrame.placeholder {
+  background: linear-gradient(135deg, #d4c898, #bfaa6e);
+}
+
+.photoFrame.placeholder::after {
+  content: '📸';
+  font-size: 3.2rem;
+  position: absolute;
+}
+
+.caption {
+  text-align: center;
+  font-family: var(--font-handwriting);
+  font-size: 0.9rem;
+  color: #5a3e1b;
+  padding-top: 9px;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .polaroid { width: 140px; }
+  .photoFrame { width: 120px; height: 120px; }
+}
+
+@media (max-width: 480px) {
+  .polaroid { width: 105px; }
+  .photoFrame { width: 85px; height: 85px; }
+}
